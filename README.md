@@ -15,8 +15,7 @@ Projeto em Python com Flask, SQLite e leitura serial para uma estação meteorol
 
 Arduino -> Serial USB -> `src/serial_reader.py` -> API Flask -> SQLite -> Interface web
 
-Decisão do projeto: eu preferi desenvolver e validar o sistema em modo de simulação no Wokwi, em vez de montar um protótipo físico real, para facilitar os testes, reduzir custo de hardware e garantir repetibilidade dos resultados.
-
+Decisão do projeto: eu preferi desenvolver e validar o sistema em modo de simulação no Wokwi, em vez de montar um protótipo físico real, para facilitar os testes.
 Na primeira execução, se o banco estiver vazio, o próprio projeto gera leituras de exemplo automaticamente. Se a porta serial não estiver disponível, o leitor entra em modo de simulação e continua gerando dados realistas para teste.
 
 ## Estrutura do projeto
