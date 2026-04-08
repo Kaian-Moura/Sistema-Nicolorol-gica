@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Painel | Estação Nicolorológica IoT{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">Painel principal</p>
+    <h2>Leituras recentes da estação</h2>
+    <p class="muted">Atualização manual ou automática via API Flask, com persistência em SQLite.</p>
+  </div>
+  <div class="status-pill" id="last-update">Total de leituras: {{ total }}</div>
+</section>
+
+<section class="stats-grid">
+  <article class="stat-card">
+    <span>Temperatura média</span>
+    <strong>{{ estatisticas.temperatura_media if estatisticas.temperatura_media is not none else '--' }} °C</strong>
+  </article>
+  <article class="stat-card">
+    <span>Umidade média</span>
+    <strong>{{ estatisticas.umidade_media if estatisticas.umidade_media is not none else '--' }} %</strong>
+  </article>
+  <article class="stat-card">
+    <span>Pressão média</span>
+    <strong>{{ estatisticas.pressao_media if estatisticas.pressao_media is not none else '--' }} hPa</strong>
+  </article>
+</section>
+
+<section class="panel-grid">
+  <article class="panel card-span-2">
+    <div class="panel-head">
+      <h3>Gráfico Nicoral (Gráfico temporal)</h3>
+      <a class="link-button" href="{{ url_for('leituras') }}">Ver histórico</a>
+    </div>
+    <canvas id="readingsChart" height="120"></canvas>
+  </article>
+
+  <article class="panel card-span-2">
+    <div class="panel-head">
+      <h3>Últimas leituras</h3>
+      <button class="link-button" id="refreshBtn" type="button">Atualizar</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Temperatura</th>
+            <th>Umidade</th>
+            <th>Pressão</th>
+            <th>Data/Hora</th>
+          </tr>
+        </thead>
+        <tbody id="latest-readings-body">
+          {% for leitura in leituras %}
+          <tr>
+            <td>{{ leitura.id }}</td>
+            <td>{{ leitura.temperatura }} °C</td>
+            <td>{{ leitura.umidade }} %</td>
+            <td>{{ leitura.pressao if leitura.pressao is not none else '--' }}</td>
+            <td>{{ leitura.timestamp }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+
+<script>
+  window.__INITIAL_READINGS__ = {{ leituras | tojson }};
+</script>
+{% endblock %}

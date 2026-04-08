@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Editar | Estação Nicolorológica IoT{% endblock %}
+{% block content %}
+<section class="hero compact">
+  <div>
+    <p class="eyebrow">Edição</p>
+    <h2>Leitura #{{ leitura.id }}</h2>
+  </div>
+</section>
+
+<section class="panel form-panel">
+  <form id="edit-form" data-reading-id="{{ leitura.id }}">
+    <label>
+      Temperatura
+      <input name="temperatura" type="number" step="0.1" value="{{ leitura.temperatura }}" required>
+    </label>
+    <label>
+      Umidade
+      <input name="umidade" type="number" step="0.1" value="{{ leitura.umidade }}" required>
+    </label>
+    <label>
+      Pressão
+      <input name="pressao" type="number" step="0.1" value="{{ leitura.pressao if leitura.pressao is not none else '' }}">
+    </label>
+    <label>
+      Localização
+      <input name="localizacao" type="text" value="{{ leitura.localizacao }}">
+    </label>
+    <div class="form-actions">
+      <button class="primary-button" type="submit">Salvar alterações</button>
+      <a class="link-button" href="{{ url_for('leituras') }}">Voltar</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

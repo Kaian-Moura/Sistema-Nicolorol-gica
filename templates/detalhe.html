@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Detalhe | Estação Nicolorológica IoT{% endblock %}
+{% block content %}
+<section class="hero compact">
+  <div>
+    <p class="eyebrow">Detalhe da leitura</p>
+    <h2>Leitura #{{ leitura.id }}</h2>
+  </div>
+  <div class="status-pill">{{ leitura.timestamp }}</div>
+</section>
+
+<section class="panel">
+  <div class="stats-grid">
+    <article class="stat-card">
+      <span>Temperatura</span>
+      <strong>{{ leitura.temperatura }} °C</strong>
+    </article>
+    <article class="stat-card">
+      <span>Umidade</span>
+      <strong>{{ leitura.umidade }} %</strong>
+    </article>
+    <article class="stat-card">
+      <span>Pressão</span>
+      <strong>{{ leitura.pressao if leitura.pressao is not none else '--' }} hPa</strong>
+    </article>
+  </div>
+
+  <div class="form-actions">
+    <a class="primary-button" href="{{ url_for('editar', leitura_id=leitura.id) }}">Editar leitura</a>
+    <a class="link-button" href="{{ url_for('leituras') }}">Voltar</a>
+  </div>
+</section>
+{% endblock %}
