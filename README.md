@@ -99,12 +99,7 @@ curl -X POST http://127.0.0.1:5000/leituras ^
 
 ## Vídeo do projeto funcionando
 
-<video controls width="100%">
-  <source src="static/img/metereologico.mp4" type="video/mp4">
-  Seu navegador não suporta a reprodução de vídeo embutido.
-</video>
-
-[Baixar ou abrir o vídeo](static/img/metereologico.mp4)
+[Assistir no YouTube](https://youtu.be/jD3ktEDBM6k)
 
 ## Observações para a entrega
 

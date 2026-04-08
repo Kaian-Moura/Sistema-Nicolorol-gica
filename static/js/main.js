@@ -1,5 +1,28 @@
 let readingsChart = null;
 
+function showToast(message, kind = 'success') {
+  let toastRegion = document.querySelector('.toast-region');
+  if (!toastRegion) {
+    toastRegion = document.createElement('div');
+    toastRegion.className = 'toast-region';
+    document.body.appendChild(toastRegion);
+  }
+
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${kind}`;
+  toast.textContent = message;
+  toastRegion.appendChild(toast);
+
+  requestAnimationFrame(() => {
+    toast.classList.add('is-visible');
+  });
+
+  window.setTimeout(() => {
+    toast.classList.remove('is-visible');
+    window.setTimeout(() => toast.remove(), 220);
+  }, 2200);
+}
+
 function buildChart(readings) {
   const canvas = document.getElementById('readingsChart');
   if (!canvas || !Array.isArray(readings)) {
@@ -79,7 +102,10 @@ async function deleteReading(button) {
   const id = button.dataset.id;
   const response = await fetch(`/leituras/${id}`, { method: 'DELETE' });
   if (response.ok) {
+    showToast('Leitura excluída com sucesso.', 'success');
     button.closest('tr').remove();
+  } else {
+    showToast('Não foi possível excluir a leitura.', 'error');
   }
 }
 
